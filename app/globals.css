@@ -1,0 +1,202 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * Дизайн-система HabitFlow
+ * Палитра: молочный фон, графитовый текст, приглушённые зелёные, изумрудный акцент.
+ * Токены задаются CSS-переменными; тёмная тема — отдельный подобранный набор значений,
+ * а не инверсия светлой.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f7f6f2;
+  --surface: #ffffff;
+  --surface-2: #fbfaf7;
+  --foreground: #1b1c1e;
+  --muted: #efeee9;
+  --muted-foreground: #6a6d72;
+  --subtle-foreground: #8f9297;
+  --border: #e5e3dc;
+  --border-strong: #d6d3ca;
+  --input: #dedbd3;
+  --ring: #10a37f;
+
+  --primary: #0f9f73;
+  --primary-hover: #0c8a63;
+  --primary-foreground: #ffffff;
+  --primary-soft: #e4f3ec;
+  --primary-soft-foreground: #0b6e50;
+
+  --sage: #dfe8df;
+  --sage-foreground: #3f5a48;
+
+  --danger: #d1453b;
+  --danger-soft: #fbe9e7;
+  --warning: #b7791f;
+  --warning-soft: #fbf1dd;
+
+  /* Последовательная шкала для тепловой карты (один тон, светлый → тёмный) */
+  --heat-0: #ebeae4;
+  --heat-1: #c4e5d4;
+  --heat-2: #86cdab;
+  --heat-3: #3fae80;
+  --heat-4: #0d7f58;
+
+  --chart-grid: #ebe9e3;
+  --chart-muted: #b9bbbf;
+
+  --shadow-sm: 0 1px 2px rgb(27 28 30 / 0.04), 0 1px 1px rgb(27 28 30 / 0.03);
+  --shadow-md: 0 8px 24px -12px rgb(27 28 30 / 0.18), 0 2px 6px rgb(27 28 30 / 0.04);
+}
+
+.dark {
+  --background: #0f1011;
+  --surface: #161719;
+  --surface-2: #1b1c1f;
+  --foreground: #ebebe8;
+  --muted: #212225;
+  --muted-foreground: #9a9da2;
+  --subtle-foreground: #74777c;
+  --border: #26282b;
+  --border-strong: #33363a;
+  --input: #2d2f33;
+  --ring: #2fbf8f;
+
+  --primary: #27b585;
+  --primary-hover: #33c493;
+  --primary-foreground: #06170f;
+  --primary-soft: #13271f;
+  --primary-soft-foreground: #6fd5ad;
+
+  --sage: #1c2621;
+  --sage-foreground: #a8c2b1;
+
+  --danger: #ec6a5e;
+  --danger-soft: #2c1815;
+  --warning: #e0a443;
+  --warning-soft: #2a2213;
+
+  --heat-0: #1f2023;
+  --heat-1: #143a2b;
+  --heat-2: #19603f;
+  --heat-3: #23905f;
+  --heat-4: #3fc68a;
+
+  --chart-grid: #232528;
+  --chart-muted: #4a4d52;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 12px 32px -12px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.3);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+  --color-sage: var(--sage);
+  --color-sage-foreground: var(--sage-foreground);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-heat-0: var(--heat-0);
+  --color-heat-1: var(--heat-1);
+  --color-heat-2: var(--heat-2);
+  --color-heat-3: var(--heat-3);
+  --color-heat-4: var(--heat-4);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+
+  --shadow-xs: var(--shadow-sm);
+  --shadow-card: var(--shadow-md);
+
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 25%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
